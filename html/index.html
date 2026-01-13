@@ -1,17 +1,529 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-<title>Mobifone</title>
-<style>
-    body {
-        width: 35em;
-        margin: 0 auto;
-        font-family: Tahoma, Verdana, Arial, sans-serif;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page - Đoàn Quốc Cường</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light theme */
+            --bg-primary: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.95);
+            --text-primary: #2c3e50;
+            --text-secondary: #34495e;
+            --accent: #3498db;
+            --accent-hover: #2980b9;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --border: rgba(52, 73, 94, 0.1);
+        }
+
+        [data-theme="dark"] {
+            /* Dark theme */
+            --bg-primary: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --bg-secondary: rgba(44, 62, 80, 0.95);
+            --text-primary: #ecf0f1;
+            --text-secondary: #bdc3c7;
+            --accent: #3498db;
+            --accent-hover: #5dade2;
+            --card-bg: rgba(44, 62, 80, 0.9);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --border: rgba(189, 195, 199, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .toggle-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .toggle-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: var(--card-bg);
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--accent), #9b59b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .slogan {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 0 10px 10px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Skills Grid */
+        .skills-section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .skill-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            background: rgba(52, 152, 219, 0.2);
+        }
+
+        .contact-item h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+            word-break: break-word;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Hidden class for language toggle */
+        .hidden {
+            display: none;
+        }
+    </style>
 </head>
 <body>
-<h1>Xin chao den may chu cua chung toi</h1>
-<p>Day la mot du an mo, moi nguoi co the copy ma nguon va chinh sua phu hop nhe</p>
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">TechInsights Blog</div>
+            <div class="controls">
+                <button class="toggle-btn" id="themeToggle" onclick="toggleTheme()"> Chế độ tối</button>
+                <button class="toggle-btn" id="langToggle" onclick="toggleLanguage()"> English</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Vietnamese Content -->
+        <div id="vi-content">
+            <section class="hero fade-in">
+                <h1>Chào mừng đến với TechInsights</h1>
+                <p class="subtitle">Chia sẻ kiến thức AI, lập trình, SmartHome, IoT và điện tử dành cho mọi người</p>
+                <div class="slogan">
+                    "Không ngừng học hỏi để tiên phong công nghệ, kết nối giá trị truyền thống với sức mạnh hiện đại. 
+                    Mỗi dòng code, mạch điện, hay giải pháp công nghệ đều hướng tới mục tiêu sáng tạo, ổn định và nhân văn."
+                </div>
+            </section>
+
+            <section class="skills-section">
+                <h2 class="section-title">Lĩnh vực chuyên môn</h2>
+                <div class="skills-grid">
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>AI & Machine Learning</h3>
+                        <p>Ứng dụng AI vào thực tế, từ tự động hóa văn phòng đến phân tích dữ liệu phức tạp. Chia sẻ kinh nghiệm về LLM Engineering và các công cụ AI hiện đại.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>Lập trình & Phát triển</h3>
+                        <p>Hướng dẫn lập trình Java, JavaScript, React Native, và phát triển ứng dụng di động. Chia sẻ kinh nghiệm triển khai ERP với Odoo.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>SmartHome & IoT</h3>
+                        <p>Hướng dẫn xây dựng nhà thông minh với Tuya, eWeLink, Broadlink. Từ cơ bản đến nâng cao, giúp bạn tạo không gian sống hiện đại.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon">⚡</span>
+                        <h3>Điện & Điện tử</h3>
+                        <p>Kiến thức cơ bản về mạch điện, transistor, IC và vi điều khiển. Hướng dẫn thiết kế hệ thống điện mặt trời cho gia đình.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>Hệ thống & Mạng</h3>
+                        <p>Quản trị hệ thống Linux/Windows, bảo mật mạng, và sao lưu dữ liệu. Chia sẻ kinh nghiệm vận hành hạ tầng IT doanh nghiệp.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>Cơ sở dữ liệu</h3>
+                        <p>Quản trị chuyên sâu Oracle, PostgreSQL, MySQL và MongoDB. Tối ưu hóa hiệu suất và thiết kế cơ sở dữ liệu hiệu quả.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <h2 class="section-title">Liên hệ & Kết nối</h2>
+                <p>Hãy kết nối với tôi để cùng học hỏi và chia sẻ kiến thức công nghệ!</p>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h4> Email</h4>
+                        <p>cuongdq3500888@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4> Tư vấn doanh nghiệp</h4>
+                        <p>ERP, chuyển đổi số, tự động hóa</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4> Đào tạo</h4>
+                        <p>AI, lập trình, SmartHome, điện tử</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4> Dịch vụ kỹ thuật</h4>
+                        <p>Thiết kế, lắp đặt, bảo trì hệ thống</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- English Content -->
+        <div id="en-content" class="hidden">
+            <section class="hero fade-in">
+                <h1>Welcome to TechInsights</h1>
+                <p class="subtitle">Sharing knowledge about AI, Programming, SmartHome, IoT and Electronics for everyone</p>
+                <div class="slogan">
+                    "Continuously learning to pioneer technology, connecting traditional values with modern power. 
+                    Every line of code, circuit, or technology solution aims for creativity, stability and humanity."
+                </div>
+            </section>
+
+            <section class="skills-section">
+                <h2 class="section-title">Areas of Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>AI & Machine Learning</h3>
+                        <p>Practical AI applications from office automation to complex data analysis. Sharing experience in LLM Engineering and modern AI tools.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>Programming & Development</h3>
+                        <p>Tutorials on Java, JavaScript, React Native, and mobile app development. Sharing experience in ERP deployment with Odoo.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>SmartHome & IoT</h3>
+                        <p>Guide to building smart homes with Tuya, eWeLink, Broadlink. From basic to advanced, helping you create modern living spaces.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon">⚡</span>
+                        <h3>Electrical & Electronics</h3>
+                        <p>Basic knowledge of circuits, transistors, ICs and microcontrollers. Guide to designing solar power systems for homes.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>Systems & Networks</h3>
+                        <p>Linux/Windows system administration, network security, and data backup. Sharing enterprise IT infrastructure operation experience.</p>
+                    </div>
+                    <div class="skill-card fade-in">
+                        <span class="skill-icon"></span>
+                        <h3>Databases</h3>
+                        <p>Deep administration of Oracle, PostgreSQL, MySQL and MongoDB. Performance optimization and efficient database design.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <h2 class="section-title">Contact & Connect</h2>
+                <p>Let's connect to learn and share technology knowledge together!</p>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h4> Email</h4>
+                        <p>cuongdq3500888@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4> Business Consulting</h4>
+                        <p>ERP, digital transformation, automation</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4> Training</h4>
+                        <p>AI, programming, SmartHome, electronics</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4> Technical Services</h4>
+                        <p>Design, installation, system maintenance</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p id="footer-text">© 2025 TechInsights Blog - Đoàn Quốc Cường. Chia sẻ tri thức, kết nối tương lai.</p>
+            <p id="footer-text-en" class="hidden">© 2025 TechInsights Blog - Doan Quoc Cuong. Sharing knowledge, connecting the future.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                themeToggle.textContent = ' Chế độ tối';
+                if (document.getElementById('en-content').classList.contains('hidden')) {
+                    themeToggle.textContent = ' Chế độ tối';
+                } else {
+                    themeToggle.textContent = ' Dark Mode';
+                }
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                if (document.getElementById('en-content').classList.contains('hidden')) {
+                    themeToggle.textContent = '☀️ Chế độ sáng';
+                } else {
+                    themeToggle.textContent = '☀️ Light Mode';
+                }
+            }
+        }
+
+        // Language toggle
+        function toggleLanguage() {
+            const viContent = document.getElementById('vi-content');
+            const enContent = document.getElementById('en-content');
+            const langToggle = document.getElementById('langToggle');
+            const footerVi = document.getElementById('footer-text');
+            const footerEn = document.getElementById('footer-text-en');
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (viContent.classList.contains('hidden')) {
+                // Switch to Vietnamese
+                viContent.classList.remove('hidden');
+                enContent.classList.add('hidden');
+                langToggle.textContent = ' English';
+                footerVi.classList.remove('hidden');
+                footerEn.classList.add('hidden');
+                
+                // Update theme toggle text
+                if (document.body.hasAttribute('data-theme')) {
+                    themeToggle.textContent = '☀️ Chế độ sáng';
+                } else {
+                    themeToggle.textContent = ' Chế độ tối';
+                }
+            } else {
+                // Switch to English
+                viContent.classList.add('hidden');
+                enContent.classList.remove('hidden');
+                langToggle.textContent = ' Tiếng Việt';
+                footerVi.classList.add('hidden');
+                footerEn.classList.remove('hidden');
+                
+                // Update theme toggle text
+                if (document.body.hasAttribute('data-theme')) {
+                    themeToggle.textContent = '☀️ Light Mode';
+                } else {
+                    themeToggle.textContent = ' Dark Mode';
+                }
+            }
+        }
+
+        // Add animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.skill-card').forEach((card) => {
+            observer.observe(card);
+        });
+    </script>
 </body>
 </html>

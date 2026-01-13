@@ -1,21 +1,442 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-<title>Error</title>
-<style>
-    body {
-        width: 35em;
-        margin: 0 auto;
-        font-family: Tahoma, Verdana, Arial, sans-serif;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50x - Lỗi Máy Chủ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated circuit patterns */
+        .circuits {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .circuit {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, #3498db, transparent);
+            animation: circuit 4s linear infinite;
+        }
+
+        .circuit:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circuit:nth-child(2) {
+            left: 30%;
+            animation-delay: 1s;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e74c3c, transparent);
+        }
+
+        .circuit:nth-child(3) {
+            left: 60%;
+            animation-delay: 2s;
+        }
+
+        .circuit:nth-child(4) {
+            left: 80%;
+            animation-delay: 3s;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f39c12, transparent);
+        }
+
+        .circuit:nth-child(5) {
+            left: 45%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes circuit {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 100px));
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+            max-width: 650px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .error-number {
+            font-size: 8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: flicker 3s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            75% {
+                opacity: 0.9;
+            }
+        }
+
+        .error-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            color: #ecf0f1;
+        }
+
+        .error-message {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+            color: #bdc3c7;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin: 0 10px 10px 0;
+        }
+
+        .home-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .home-button:hover::before {
+            left: 100%;
+        }
+
+        .home-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.4);
+        }
+
+        .refresh-button {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .refresh-button:hover {
+            box-shadow: 0 15px 30px rgba(46, 204, 113, 0.4);
+        }
+
+        .status-indicator {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 15px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            color: #ecf0f1;
+            margin-bottom: 10px;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            border-radius: 2px;
+            animation: loading 3s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0%, 100% {
+                width: 0%;
+            }
+            50% {
+                width: 70%;
+            }
+        }
+
+        .footer-links {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-link:hover {
+            color: #3498db;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .error-number {
+                font-size: 6rem;
+            }
+
+            .error-title {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .home-button {
+                display: block;
+                margin: 10px auto;
+            }
+        }
+
+        /* Server icon */
+        .icon-50x {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .server-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e74c3c;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .tech-details {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #95a5a6;
+            text-align: left;
+        }
+    </style>
 </head>
 <body>
-<h1>An error occurred.</h1>
-<p>Sorry, the page you are looking for is currently unavailable.<br/>
-Please try again later.</p>
-<p>If you are the system administrator of this resource then you should check
-the error log for details.</p>
-<p><em>Faithfully yours, cuongdq.</em></p>
+    <div class="circuits">
+        <div class="circuit"></div>
+        <div class="circuit"></div>
+        <div class="circuit"></div>
+        <div class="circuit"></div>
+        <div class="circuit"></div>
+    </div>
+
+    <div class="container">
+        <div class="icon-50x">⚙️</div>
+        <div class="error-number">50x</div>
+        <h1 class="error-title">Lỗi Máy Chủ Nội Bộ</h1>
+        <p class="error-message">
+            Máy chủ đang gặp sự cố kỹ thuật và không thể xử lý yêu cầu của bạn. 
+            Chúng tôi đang khắc phục sự cố này và sẽ khôi phục dịch vụ sớm nhất có thể.
+        </p>
+
+        <div class="server-status">
+            <span class="status-dot"></span>
+            <span style="color: #ecf0f1;">Trạng thái máy chủ: Đang bảo trì</span>
+        </div>
+
+        <div class="status-indicator">
+            <div class="status-text"> Đang khắc phục sự cố...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+
+        <div class="tech-details">
+            <div>Error Code: 500/502/503/504</div>
+            <div>Timestamp: <span id="timestamp"></span></div>
+            <div>Server: nginx/apache</div>
+            <div>Status: Internal Server Error</div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="/" class="home-button"> Về Trang Chủ</a>
+            <button class="home-button refresh-button" onclick="refreshPage()"> Thử Lại</button>
+        </div>
+
+        <div class="footer-links">
+            <a href="/" class="footer-link">Trang Chủ</a>
+            <a href="/status" class="footer-link">Trạng Thái Hệ Thống</a>
+            <a href="/contact" class="footer-link">Liên Hệ</a>
+            <a href="/help" class="footer-link">Trợ Giúp</a>
+        </div>
+    </div>
+
+    <script>
+        // Set current timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString('vi-VN');
+
+        // Refresh page function
+        function refreshPage() {
+            window.location.reload();
+        }
+
+        // Random server error messages
+        const messages = [
+            "Máy chủ đang gặp sự cố kỹ thuật và không thể xử lý yêu cầu của bạn. Chúng tôi đang khắc phục sự cố này và sẽ khôi phục dịch vụ sớm nhất có thể.",
+            "Houston, máy chủ có vấn đề! Đội kỹ thuật đang làm việc không ngừng nghỉ để khắc phục.",
+            "Máy chủ đang nghỉ ngơi một chút. Đừng lo, nó sẽ sớm quay lại làm việc!",
+            "Có vẻ như máy chủ đang có buổi họp kỹ thuật. Vui lòng quay lại sau ít phút."
+        ];
+
+        // Add mouse interaction effects
+        document.querySelector('.container').addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const deltaX = (x - centerX) / centerX;
+            const deltaY = (y - centerY) / centerY;
+            
+            this.style.transform = `perspective(1000px) rotateY(${deltaX * 2}deg) rotateX(${-deltaY * 2}deg)`;
+        });
+
+        document.querySelector('.container').addEventListener('mouseleave', function() {
+            this.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+        });
+
+        // Randomly change message every 8 seconds
+        setInterval(() => {
+            const messageElement = document.querySelector('.error-message');
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            messageElement.style.opacity = '0';
+            setTimeout(() => {
+                messageElement.textContent = randomMessage;
+                messageElement.style.opacity = '1';
+            }, 500);
+        }, 8000);
+
+        // Update timestamp every minute
+        setInterval(() => {
+            document.getElementById('timestamp').textContent = new Date().toLocaleString('vi-VN');
+        }, 60000);
+    </script>
 </body>
 </html>
